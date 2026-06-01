@@ -1,0 +1,9 @@
+Control
+Label
+HBoxContainer
+ProgressBar
+VBoxContainer
+VSeparator
+VideoStreamPlayer
+PanelContainer
+CanvasLayer

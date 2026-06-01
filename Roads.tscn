@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dmhp18fqpuwpn"]
+
+[ext_resource type="PackedScene" uid="uid://c75niljf32pyh" path="res://Models/roads/road-straight.glb" id="1_nqi11"]
+[ext_resource type="PackedScene" uid="uid://bgo5x4siceh5d" path="res://Models/roads/road-roundabout.glb" id="2_blqc1"]
+
+[node name="Roads" type="Node3D" unique_id=846883902]
+
+[node name="road-straight2" parent="." unique_id=603712908 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 5.99518, -0.0955725, 2.90235)
+
+[node name="road-straight3" parent="." unique_id=2123810175 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 19.2719, -0.0955725, 2.90235)
+
+[node name="road-straight4" parent="." unique_id=718693725 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 33.757, -0.0955725, 2.90235)
+
+[node name="road-straight5" parent="." unique_id=1332073218 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 47.7183, -0.0955725, 2.90235)
+
+[node name="road-straight6" parent="." unique_id=29346397 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 61.3625, -0.0955725, 2.90235)
+
+[node name="road-straight7" parent="." unique_id=745186190 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 75.8333, -0.0955725, 2.90235)
+
+[node name="road-straight8" parent="." unique_id=1078765507 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 89.8391, -0.0955725, 2.90235)
+
+[node name="road-straight9" parent="." unique_id=673841669 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 103.832, -0.0955725, 2.90235)
+
+[node name="road-straight10" parent="." unique_id=2033659376 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 161.566, -0.0955725, 2.90235)
+
+[node name="road-straight11" parent="." unique_id=241119650 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 174.842, -0.0955725, 2.90235)
+
+[node name="road-straight12" parent="." unique_id=970957415 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 189.327, -0.0955725, 2.90235)
+
+[node name="road-straight13" parent="." unique_id=1436635587 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 203.289, -0.0955725, 2.90235)
+
+[node name="road-straight14" parent="." unique_id=800865469 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 216.933, -0.0955725, 2.90235)
+
+[node name="road-straight15" parent="." unique_id=1387836728 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 231.404, -0.0955725, 2.90235)
+
+[node name="road-straight16" parent="." unique_id=1342877488 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 245.409, -0.0955725, 2.90235)
+
+[node name="road-straight17" parent="." unique_id=1425398456 instance=ExtResource("1_nqi11")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 259.403, -0.0955725, 2.90235)
+
+[node name="road-roundabout2" parent="." unique_id=1164840649 instance=ExtResource("2_blqc1")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 132.552, -0.0960019, 2.93015)

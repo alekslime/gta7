@@ -1,0 +1,63 @@
+[gd_scene load_steps=11 format=3 uid="uid://o4f4qjwyivjs"]
+
+[ext_resource type="Texture2D" uid="uid://dexheuclnxb8g" path="res://Assets/Textures/TexturesCom_MetalFloorsBare0063_2_seamless_S.jpg" id="1"]
+[ext_resource type="Script" uid="uid://cp8fop5ckbnm0" path="res://main.gd" id="1_fos0i"]
+[ext_resource type="PackedScene" uid="uid://drnahkoigv2mr" path="res://Assets/Cars/Caterham/Car.tscn" id="2"]
+[ext_resource type="Script" uid="uid://do0hdt4j8ewag" path="res://Script/Camera.gd" id="3"]
+[ext_resource type="Script" uid="uid://b6wcbl61yd5km" path="res://engine_sound.gd" id="4_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://cqu5buespblyk" path="res://Scenes/UI.tscn" id="4_cm0pq"]
+
+[sub_resource type="WorldBoundaryShape3D" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0du0"]
+albedo_texture = ExtResource("1")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="2"]
+albedo_texture = ExtResource("1")
+roughness = 0.0
+uv1_scale = Vector3(500, 500, 500)
+
+[sub_resource type="PlaneMesh" id="3"]
+material = SubResource("2")
+size = Vector2(1000, 1000)
+subdivide_width = 10
+subdivide_depth = 10
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_fos0i")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("1")
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0469055, 0, 0.139357)
+material_override = SubResource("StandardMaterial3D_r0du0")
+mesh = SubResource("3")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.353542, 0.746557, -0.563615, -0.565523, 0.650531, 0.506945, 0.745112, 0.139511, 0.652185, 0, 4.1408, 0)
+light_specular = 0.5
+light_bake_mode = 1
+shadow_enabled = true
+directional_shadow_max_distance = 200.0
+
+[node name="Car" type="Node3D" parent="."]
+
+[node name="Car" parent="Car" instance=ExtResource("2")]
+transform = Transform3D(0.51946, 0, 0.854495, 0, 1, 0, -0.854495, 0, 0.51946, 0, 0, 0)
+MAX_ENGINE_FORCE = 200.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Car/Car"]
+script = ExtResource("4_3dxm6")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(0.850554, 0, -0.525887, 0, 1, 0, 0.525887, 0, 0.850554, -6.40367, 2.73401, 9.4877)
+fov = 36.0
+far = 100.0
+script = ExtResource("3")
+follow_this_path = NodePath("../Car/Car")
+
+[node name="Ui" parent="." instance=ExtResource("4_cm0pq")]

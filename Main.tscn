@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://o4f4qjwyivjs"]
+
+[ext_resource type="Texture2D" uid="uid://dexheuclnxb8g" path="res://Assets/Textures/TexturesCom_MetalFloorsBare0063_2_seamless_S.jpg" id="1"]
+[ext_resource type="Script" uid="uid://cp8fop5ckbnm0" path="res://main.gd" id="1_fos0i"]
+[ext_resource type="PackedScene" uid="uid://drnahkoigv2mr" path="res://Assets/Cars/Caterham/Car.tscn" id="2"]
+[ext_resource type="Script" uid="uid://do0hdt4j8ewag" path="res://Script/Camera.gd" id="3"]
+[ext_resource type="Script" uid="uid://b6wcbl61yd5km" path="res://engine_sound.gd" id="4_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://dmhp18fqpuwpn" path="res://Roads.tscn" id="6_trn2v"]
+[ext_resource type="PackedScene" uid="uid://vqlhslgwa8lk" path="res://City.tscn" id="7_03owx"]
+[ext_resource type="PackedScene" uid="uid://dn2su5hxcfw37" path="res://HUD.tscn" id="8_wkp8b"]
+
+[sub_resource type="WorldBoundaryShape3D" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0du0"]
+albedo_texture = ExtResource("1")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="2"]
+albedo_texture = ExtResource("1")
+roughness = 0.0
+uv1_scale = Vector3(500, 500, 500)
+
+[sub_resource type="PlaneMesh" id="3"]
+material = SubResource("2")
+size = Vector2(1000, 1000)
+subdivide_width = 10
+subdivide_depth = 10
+
+[sub_resource type="Environment" id="Environment_j4qnp"]
+background_mode = 1
+background_color = Color(0.102136, 0.477257, 0.83919, 1)
+
+[node name="Main" type="Node3D" unique_id=919717818]
+script = ExtResource("1_fos0i")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1132741343]
+
+[node name="CollisionShape" type="CollisionShape3D" parent="Ground" unique_id=1048676061]
+shape = SubResource("1")
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Ground" unique_id=1996976961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0469055, 0, 0.139357)
+material_override = SubResource("StandardMaterial3D_r0du0")
+mesh = SubResource("3")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=586511920]
+transform = Transform3D(0.353542, 0.746557, -0.563615, -0.565523, 0.650531, 0.506945, 0.745112, 0.139511, 0.652185, 0, 4.1408, 0)
+light_specular = 0.5
+light_bake_mode = 1
+shadow_enabled = true
+directional_shadow_max_distance = 200.0
+
+[node name="Car" type="Node3D" parent="." unique_id=2075534192]
+
+[node name="Car" parent="Car" unique_id=1512522596 instance=ExtResource("2")]
+transform = Transform3D(0.51946, 0, 0.854495, 0, 1, 0, -0.854495, 0, 0.51946, 0, 0, 0)
+MAX_ENGINE_FORCE = 200.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Car/Car" unique_id=1771654140]
+script = ExtResource("4_3dxm6")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1726370472]
+transform = Transform3D(0.962687, 0, 0.270617, 0, 1, 0, -0.270617, 0, 0.962687, 3.27607, 1.44885, 5.27017)
+fov = 50.3
+far = 100.0
+script = ExtResource("3")
+follow_this_path = NodePath("../Car/Car")
+target_height = 2.0
+
+[node name="Roads" parent="." unique_id=846883902 instance=ExtResource("6_trn2v")]
+
+[node name="City" parent="." unique_id=526342116 instance=ExtResource("7_03owx")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=726218290]
+transform = Transform3D(1, 0, 0, 0, -0.701407, 0.712761, 0, -0.712761, -0.701407, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=396056882]
+environment = SubResource("Environment_j4qnp")
+
+[node name="Hud" parent="." unique_id=433817406 instance=ExtResource("8_wkp8b")]

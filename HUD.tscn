@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dn2su5hxcfw37"]
+
+[ext_resource type="Script" uid="uid://b1bx8smvotiah" path="res://hud.gd" id="1_k5de2"]
+
+[node name="HUD" type="CanvasLayer" unique_id=980458120]
+script = ExtResource("1_k5de2")
+
+[node name="Root" type="Control" parent="." unique_id=480195512]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root" unique_id=2017801706]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -130.0
+offset_right = 180.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel" unique_id=196623443]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Root/Panel/Rows" unique_id=496049501]
+layout_mode = 2
+
+[node name="SpeedBlock" type="VBoxContainer" parent="Root/Panel/Rows/TopRow" unique_id=504315145]
+layout_mode = 2
+
+[node name="Speed" type="Label" parent="Root/Panel/Rows/TopRow/SpeedBlock" unique_id=37639958]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "0"
+
+[node name="Unit" type="Label" parent="Root/Panel/Rows/TopRow/SpeedBlock" unique_id=1978883643]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "km/h"
+
+[node name="VSeparator" type="VSeparator" parent="Root/Panel/Rows/TopRow" unique_id=316792468]
+layout_mode = 2
+
+[node name="GearBlock" type="VBoxContainer" parent="Root/Panel/Rows/TopRow" unique_id=423353118]
+layout_mode = 2
+
+[node name="GearLabel" type="Label" parent="Root/Panel/Rows/TopRow/GearBlock" unique_id=1216280591]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "GEAR"
+
+[node name="Gear" type="Label" parent="Root/Panel/Rows/TopRow/GearBlock" unique_id=1525329965]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "1"
+
+[node name="RPMBar" type="ProgressBar" parent="Root/Panel/Rows/TopRow" unique_id=1079696324]
+layout_mode = 2
+show_percentage = false
+
+[node name="Indicators" type="HBoxContainer" parent="Root/Panel/Rows/TopRow" unique_id=913582304]
+layout_mode = 2
+alignment = 1
+
+[node name="TCS" type="Label" parent="Root/Panel/Rows/TopRow/Indicators" unique_id=1523072671]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="ABS" type="Label" parent="Root/Panel/Rows/TopRow/Indicators" unique_id=465624911]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="ESP" type="Label" parent="Root/Panel/Rows/TopRow/Indicators" unique_id=397227245]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
