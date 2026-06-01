@@ -2,9 +2,9 @@ extends VehicleBody3D
 
 # Basic vehicle settings
 @export var MAX_ENGINE_FORCE = 100.0
-@export var MAX_BRAKE_FORCE = 20.0
-@export var MAX_STEER_ANGLE = 0.4
-@export var steer_speed = 4.0
+@export var MAX_BRAKE_FORCE = 10.0
+@export var MAX_STEER_ANGLE = 0.2
+@export var steer_speed = 2.0
 
 # Reverse settings
 @export var REVERSE_FORCE_MULTIPLIER = 0.7  # Reverse is typically slower
@@ -65,8 +65,8 @@ func _ready():
 	
 	# CRITICAL: Much lower center of mass for anti-rollover stability
 	center_of_mass_mode = CENTER_OF_MASS_MODE_CUSTOM
-	center_of_mass = Vector3(0, -1.0, 0.2)
-	mass = 70.0
+	center_of_mass = Vector3(0, -0.5, 0.0)
+	mass = 30.0
 	
 	setup_wheels()
 	find_wheel_references()
@@ -87,13 +87,12 @@ func find_wheel_references():
 func setup_wheels():
 	for child in get_children():
 		if child is VehicleWheel3D:
-			# ANTI-ROLLOVER SUSPENSION TUNING
-			child.suspension_travel = 0.12
-			child.suspension_stiffness = 35.0
-			child.suspension_max_force = 8000.0
-			child.wheel_friction_slip = 2.0
-			child.damping_compression = 1.1
-			child.damping_relaxation = 1.3
+			child.suspension_travel = 0.2
+			child.suspension_stiffness = 50.0
+			child.suspension_max_force = 12000.0
+			child.damping_compression = 0.8
+			child.damping_relaxation = 0.9
+			child.wheel_friction_slip = 3.0
 			
 			if "front" in child.name.to_lower():
 				child.use_as_steering = true
@@ -169,18 +168,18 @@ func _physics_process(delta):
 # Get current gear for other scripts
 func get_current_gear() -> int:
 	if is_in_reverse:
-		return -1  # Reverse gear
-	
+		return -1
+
 	var speed_kmh = linear_velocity.length() * 3.6
-	if speed_kmh < 15:
+	if speed_kmh < 20:
 		return 1
-	elif speed_kmh < 35:
+	elif speed_kmh < 45:
 		return 2
-	elif speed_kmh < 60:
+	elif speed_kmh < 75:
 		return 3
-	elif speed_kmh < 90:
+	elif speed_kmh < 110:
 		return 4
-	elif speed_kmh < 130:
+	elif speed_kmh < 150:
 		return 5
 	else:
 		return 6
@@ -332,9 +331,3 @@ func get_system_status() -> String:
 		return "All systems normal"
 	else:
 		return "Active: " + " ".join(status)
-
-func _input(event):
-	if event.is_action_pressed("ui_accept"):
-		var display = get_node("../TelemetryDisplay")
-		if display:
-			display.visible = !display.visible
